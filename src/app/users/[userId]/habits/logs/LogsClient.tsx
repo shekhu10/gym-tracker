@@ -57,12 +57,14 @@ export default function LogsClient({
     // Get current local date in YYYY-MM-DD format
     const now = new Date();
     const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, '0');
-    const day = String(now.getDate()).padStart(2, '0');
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
     return `${year}-${month}-${day}`;
   });
   const [note, setNote] = useState<string>("");
-  const [collapsedCategories, setCollapsedCategories] = useState<Set<string>>(new Set());
+  const [collapsedCategories, setCollapsedCategories] = useState<Set<string>>(
+    new Set(),
+  );
 
   async function fetchLogs() {
     if (!taskId) {
@@ -88,13 +90,15 @@ export default function LogsClient({
   async function fetchDueTasks() {
     try {
       // occurredAt is already in YYYY-MM-DD format, so use it directly
-      const res = await fetch(
-        `/api/users/${userId}/habits?asOf=${occurredAt}`,
-      );
+      const res = await fetch(`/api/users/${userId}/habits?asOf=${occurredAt}`);
       const data = await res.json();
       setAvailableTasks(data);
       // If current taskId is not in the new list, clear the selection (close popup)
-      if (taskId && data.length > 0 && !data.find((t: Task) => t.id === taskId)) {
+      if (
+        taskId &&
+        data.length > 0 &&
+        !data.find((t: Task) => t.id === taskId)
+      ) {
         setTaskId(null);
       }
     } catch (e) {
@@ -113,7 +117,7 @@ export default function LogsClient({
 
   // Update habit name when task is selected
   useEffect(() => {
-    const selectedTask = availableTasks.find(task => task.id === taskId);
+    const selectedTask = availableTasks.find((task) => task.id === taskId);
     if (selectedTask) {
       setHabitName(selectedTask.taskName);
     }
@@ -136,7 +140,6 @@ export default function LogsClient({
       // Convert date-only format to ISO string for the API
       const occurredAtDate = occurredAt; // already "YYYY-MM-DD"
 
-      
       const res = await fetch(`/api/users/${userId}/habits/logs`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -238,14 +241,14 @@ export default function LogsClient({
       {selectedTask && (
         <>
           {/* Backdrop */}
-          <div 
+          <div
             className="fixed inset-0 bg-black bg-opacity-50 z-40"
             onClick={() => setTaskId(null)}
           />
-          
+
           {/* Popup Banner */}
           <div className="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50 w-full max-w-3xl max-h-[90vh] overflow-y-auto">
-            <div className="bg-gradient-to-r from-blue-900 to-blue-800 border-2 border-blue-600 p-6 rounded-xl shadow-2xl m-4">
+            <div className="glass border border-white/10 p-6 rounded-2xl shadow-2xl m-4 backdrop-blur-xl bg-black/80">
               {/* Header with close button */}
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-2xl font-bold text-white flex items-center gap-2">
@@ -260,7 +263,7 @@ export default function LogsClient({
                   ×
                 </button>
               </div>
-              
+
               {/* Display current task progress */}
               {selectedTask.targetValue !== null &&
                 selectedTask.targetValue !== undefined && (
@@ -276,8 +279,8 @@ export default function LogsClient({
                       )}
                     </div>
                     <div className="text-blue-300 text-sm">
-                      {selectedTask.currentProgress || 0} / {selectedTask.targetValue}{" "}
-                      {selectedTask.targetUnit}
+                      {selectedTask.currentProgress || 0} /{" "}
+                      {selectedTask.targetValue} {selectedTask.targetUnit}
                     </div>
                     <div className="w-full bg-gray-700 rounded-full h-2 mt-2">
                       <div
@@ -376,7 +379,7 @@ export default function LogsClient({
       )}
 
       {/* Occurred Date Selector */}
-      <div className="bg-gray-800 border border-gray-600 p-4 rounded-lg">
+      <div className="glass-card rounded-xl p-6">
         <label className="block text-sm font-medium mb-2 text-white">
           Select Date to Log
         </label>
@@ -390,7 +393,9 @@ export default function LogsClient({
 
       {/* Category-Grouped Habit Selection */}
       <div className="space-y-4">
-        <h2 className="text-xl font-semibold text-white">Select Habit to Log</h2>
+        <h2 className="text-xl font-semibold text-white">
+          Select Habit to Log
+        </h2>
         {availableTasks.length === 0 ? (
           <div className="text-center py-8 text-gray-400">
             No habits due for {occurredAt}
@@ -400,7 +405,7 @@ export default function LogsClient({
             <div key={categoryKey} className="space-y-3">
               {/* Category Header */}
               <div
-                className="flex items-center gap-3 cursor-pointer p-3 bg-gray-800 border border-gray-600 rounded-lg hover:bg-gray-750"
+                className="flex items-center gap-3 cursor-pointer p-4 glass-card rounded-xl hover:bg-white/5 transition-all"
                 onClick={() => toggleCategory(categoryKey)}
               >
                 <div
@@ -423,7 +428,7 @@ export default function LogsClient({
                   <div
                     key={task.id}
                     onClick={() => selectTask(task)}
-                    className={`bg-gray-800 border rounded-lg p-4 cursor-pointer transition-all ${
+                    className={`glass-card rounded-xl p-4 cursor-pointer transition-all ${
                       taskId === task.id
                         ? "border-blue-500 shadow-lg shadow-blue-500/20"
                         : "border-gray-600 hover:border-gray-500"
@@ -432,7 +437,9 @@ export default function LogsClient({
                     <div className="flex items-start justify-between">
                       <div className="flex-1">
                         <div className="flex items-center gap-2">
-                          <div className="font-medium text-white">{task.taskName}</div>
+                          <div className="font-medium text-white">
+                            {task.taskName}
+                          </div>
                           {task.targetAchieved && (
                             <span className="text-xs bg-green-600 text-white px-2 py-1 rounded">
                               Target Achieved! 🎉
@@ -440,27 +447,38 @@ export default function LogsClient({
                           )}
                         </div>
                         <div className="text-gray-400 text-xs mt-1">
-                          {task.frequencyOfTask && `• Frequency: ${task.frequencyOfTask} days`}
+                          {task.frequencyOfTask &&
+                            `• Frequency: ${task.frequencyOfTask} days`}
                           {task.routine && ` • Routine: ${task.routine}`}
                         </div>
-                        {task.targetValue !== null && task.targetValue !== undefined && (
-                          <div className="text-blue-400 text-sm mt-2 font-medium">
-                            Progress: {task.currentProgress || 0} / {task.targetValue} {task.targetUnit}
-                            <div className="w-full bg-gray-700 rounded-full h-2 mt-1">
-                              <div
-                                className={`h-2 rounded-full ${task.targetAchieved ? "bg-green-500" : "bg-blue-500"}`}
-                                style={{
-                                  width: `${Math.min(100, ((task.currentProgress || 0) / task.targetValue) * 100)}%`,
-                                }}
-                              />
+                        {task.targetValue !== null &&
+                          task.targetValue !== undefined && (
+                            <div className="text-blue-400 text-sm mt-2 font-medium">
+                              Progress: {task.currentProgress || 0} /{" "}
+                              {task.targetValue} {task.targetUnit}
+                              <div className="w-full bg-gray-700 rounded-full h-2 mt-1">
+                                <div
+                                  className={`h-2 rounded-full ${task.targetAchieved ? "bg-green-500" : "bg-blue-500"}`}
+                                  style={{
+                                    width: `${Math.min(100, ((task.currentProgress || 0) / task.targetValue) * 100)}%`,
+                                  }}
+                                />
+                              </div>
                             </div>
-                          </div>
-                        )}
+                          )}
                       </div>
                       {taskId === task.id && (
                         <div className="ml-4 text-blue-500">
-                          <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
-                            <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                          <svg
+                            className="w-6 h-6"
+                            fill="currentColor"
+                            viewBox="0 0 20 20"
+                          >
+                            <path
+                              fillRule="evenodd"
+                              d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                              clipRule="evenodd"
+                            />
                           </svg>
                         </div>
                       )}
@@ -484,7 +502,7 @@ export default function LogsClient({
             {logs.map((l) => (
               <div
                 key={l.id}
-                className="bg-gray-800 border border-gray-600 rounded-lg p-4 flex items-center justify-between"
+                className="glass-card rounded-xl p-4 flex items-center justify-between hover:bg-white/5 transition-colors"
               >
                 <div>
                   <div className="text-white text-sm font-medium">
@@ -498,7 +516,9 @@ export default function LogsClient({
                     {l.durationSeconds ? `• ${l.durationSeconds}s` : ""}
                   </div>
                   {l.note && (
-                    <div className="text-gray-400 text-xs mt-1 italic">{l.note}</div>
+                    <div className="text-gray-400 text-xs mt-1 italic">
+                      {l.note}
+                    </div>
                   )}
                 </div>
                 <div className="flex gap-2">
@@ -512,7 +532,9 @@ export default function LogsClient({
               </div>
             ))}
             {logs.length === 0 && (
-              <div className="text-center py-8 text-gray-400">No logs for this habit yet</div>
+              <div className="text-center py-8 text-gray-400">
+                No logs for this habit yet
+              </div>
             )}
           </div>
         )}

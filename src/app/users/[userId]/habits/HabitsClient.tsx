@@ -150,7 +150,7 @@ export default function HabitsClient({ userId }: { userId: number }) {
     setEditingHabitId(habit.id);
     setEditTaskName(habit.taskName);
     setEditTaskDescription(habit.taskDescription || "");
-    setEditStartDate(habit.startDate ? habit.startDate.split('T')[0] : "");
+    setEditStartDate(habit.startDate ? habit.startDate.split("T")[0] : "");
     setEditFrequencyOfTask(habit.frequencyOfTask || "1");
     setEditRoutine(habit.routine || "anytime");
     setEditKind(habit.kind || "binary");
@@ -234,7 +234,11 @@ export default function HabitsClient({ userId }: { userId: number }) {
 
   // Group habits by category
   const groupedHabits: {
-    [key: string]: { category: string; color: string | null; habits: HabitTask[] };
+    [key: string]: {
+      category: string;
+      color: string | null;
+      habits: HabitTask[];
+    };
   } = {};
 
   habits.forEach((habit) => {
@@ -295,7 +299,7 @@ export default function HabitsClient({ userId }: { userId: number }) {
           <div key={categoryKey} className="space-y-3">
             {/* Category Header */}
             <div
-              className="flex items-center gap-3 cursor-pointer p-3 bg-gray-800 border border-gray-600 rounded-lg hover:bg-gray-750"
+              className="flex items-center gap-3 cursor-pointer p-4 glass-card rounded-xl hover:bg-white/5 transition-all"
               onClick={() => toggleCategory(categoryKey)}
             >
               <div
@@ -315,295 +319,305 @@ export default function HabitsClient({ userId }: { userId: number }) {
             {/* Habits in Category */}
             {!collapsedCategories.has(categoryKey) &&
               group.habits.map((h) => (
-            <div
-              key={h.id}
-              className="bg-gray-800 border border-gray-600 rounded-lg p-4"
-            >
-              <div className="flex items-start justify-between mb-2">
-                <div className="flex-1">
-                  <div className="flex items-center gap-2">
-                    <div className="font-medium text-white">{h.taskName}</div>
-                    {h.targetAchieved && (
-                      <span className="text-xs bg-green-600 text-white px-2 py-1 rounded">
-                        Target Achieved! 🎉
-                      </span>
-                    )}
-                  </div>
-                  {h.taskDescription && (
-                    <div className="text-gray-300 text-sm mt-1">
-                      {"Description: " + h.taskDescription}
+                <div
+                  key={h.id}
+                  className="glass-card rounded-xl p-6 transition-all hover:translate-x-1"
+                >
+                  <div className="flex items-start justify-between mb-2">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2">
+                        <div className="font-medium text-white">
+                          {h.taskName}
+                        </div>
+                        {h.targetAchieved && (
+                          <span className="text-xs bg-green-600 text-white px-2 py-1 rounded">
+                            Target Achieved! 🎉
+                          </span>
+                        )}
+                      </div>
+                      {h.taskDescription && (
+                        <div className="text-gray-300 text-sm mt-1">
+                          {"Description: " + h.taskDescription}
+                        </div>
+                      )}
+                      <div className="text-gray-400 text-xs mt-1">
+                        {"• Frequency: " + h.frequencyOfTask || "unspecified"}
+                      </div>
+                      {h.routine && (
+                        <div className="text-gray-400 text-xs">
+                          {`• Routine: ${h.routine}`}
+                        </div>
+                      )}
+                      {h.startDate && (
+                        <div className="text-gray-400 text-xs">
+                          {`• Start Date: ${h.startDate.split("T")[0]}`}
+                        </div>
+                      )}
+                      {h.nextExecutionDate && (
+                        <div className="text-gray-400 text-xs">
+                          {`• Next Due: ${h.nextExecutionDate.split("T")[0]}`}
+                        </div>
+                      )}
+                      {h.targetValue !== null &&
+                        h.targetValue !== undefined && (
+                          <div className="text-blue-400 text-sm mt-2 font-medium">
+                            Progress: {h.currentProgress || 0} / {h.targetValue}{" "}
+                            {h.targetUnit}
+                            <div className="w-full bg-gray-700 rounded-full h-2 mt-1">
+                              <div
+                                className={`h-2 rounded-full ${h.targetAchieved ? "bg-green-500" : "bg-blue-500"}`}
+                                style={{
+                                  width: `${Math.min(100, ((h.currentProgress || 0) / h.targetValue) * 100)}%`,
+                                }}
+                              />
+                            </div>
+                          </div>
+                        )}
                     </div>
-                  )}
-                  <div className="text-gray-400 text-xs mt-1">
-                    {"• Frequency: " + h.frequencyOfTask || "unspecified"}
-                  </div>
-                  {h.routine && (
-                    <div className="text-gray-400 text-xs">
-                      {`• Routine: ${h.routine}`}
-                    </div>
-                  )}
-                  {h.startDate && (
-                    <div className="text-gray-400 text-xs">
-                      {`• Start Date: ${h.startDate.split('T')[0]}`}
-                    </div>
-                  )}
-                  {h.nextExecutionDate && (
-                    <div className="text-gray-400 text-xs">
-                      {`• Next Due: ${h.nextExecutionDate.split('T')[0]}`}
-                    </div>
-                  )}
-                  {h.targetValue !== null && h.targetValue !== undefined && (
-                    <div className="text-blue-400 text-sm mt-2 font-medium">
-                      Progress: {h.currentProgress || 0} / {h.targetValue} {h.targetUnit}
-                      <div className="w-full bg-gray-700 rounded-full h-2 mt-1">
-                        <div
-                          className={`h-2 rounded-full ${h.targetAchieved ? "bg-green-500" : "bg-blue-500"}`}
-                          style={{
-                            width: `${Math.min(100, ((h.currentProgress || 0) / h.targetValue) * 100)}%`,
+                    <div className="flex gap-2 ml-4">
+                      {h.targetAchieved && (
+                        <button
+                          className="btn btn-sm bg-green-600 hover:bg-green-700 text-white"
+                          onClick={() => {
+                            setEditingTargetId(h.id);
+                            setNewTargetValue("");
+                            setNewTargetUnit(h.targetUnit || "hours");
                           }}
-                        />
+                        >
+                          New Target
+                        </button>
+                      )}
+                      <button
+                        className="btn btn-sm bg-blue-600 hover:bg-blue-700 text-white"
+                        onClick={() => startEditingHabit(h)}
+                      >
+                        Edit
+                      </button>
+                      <button
+                        className="btn btn-sm btn-error"
+                        onClick={() => deleteHabit(h.id)}
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </div>
+
+                  {editingTargetId === h.id && (
+                    <div className="mt-4 p-4 bg-black/40 rounded-lg border border-white/10">
+                      <div className="text-white text-sm font-medium mb-2">
+                        Set New Target
+                      </div>
+                      <div className="grid grid-cols-2 gap-2">
+                        <div>
+                          <input
+                            type="number"
+                            step="0.01"
+                            min="0"
+                            className="w-full border rounded p-2 text-sm"
+                            placeholder="Target value"
+                            value={newTargetValue}
+                            onChange={(e) => setNewTargetValue(e.target.value)}
+                          />
+                        </div>
+                        <div>
+                          <select
+                            className="w-full border rounded p-2 bg-gray-700 text-gray-200 text-sm"
+                            value={newTargetUnit}
+                            onChange={(e) => setNewTargetUnit(e.target.value)}
+                          >
+                            <option value="hours">hours</option>
+                            <option value="km">km</option>
+                            <option value="minutes">minutes</option>
+                            <option value="days">days</option>
+                            <option value="times">times</option>
+                            <option value="reps">reps</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div className="flex gap-2 mt-2">
+                        <button
+                          className="btn btn-sm bg-blue-600 hover:bg-blue-700 text-white"
+                          onClick={() => setNewTarget(h.id)}
+                        >
+                          Save
+                        </button>
+                        <button
+                          className="btn btn-sm"
+                          onClick={() => setEditingTargetId(null)}
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  {editingHabitId === h.id && (
+                    <div className="mt-4 p-6 bg-black/40 rounded-xl border border-white/10 space-y-4">
+                      <div className="text-white text-lg font-medium mb-3">
+                        Edit Habit
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                          <label className="block text-sm font-medium mb-1 text-white">
+                            Name *
+                          </label>
+                          <input
+                            type="text"
+                            className="w-full border rounded p-2 text-sm"
+                            value={editTaskName}
+                            onChange={(e) => setEditTaskName(e.target.value)}
+                            required
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium mb-1 text-white">
+                            Start Date *
+                          </label>
+                          <input
+                            type="date"
+                            className="w-full border rounded p-2 text-sm"
+                            value={editStartDate}
+                            onChange={(e) => setEditStartDate(e.target.value)}
+                            required
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium mb-1 text-white">
+                            Frequency (days) *
+                          </label>
+                          <input
+                            type="number"
+                            min="1"
+                            className="w-full border rounded p-2 text-sm"
+                            value={editFrequencyOfTask}
+                            onChange={(e) =>
+                              setEditFrequencyOfTask(e.target.value)
+                            }
+                            required
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium mb-1 text-white">
+                            Routine
+                          </label>
+                          <select
+                            className="w-full border rounded p-2 bg-gray-700 text-gray-200 text-sm"
+                            value={editRoutine}
+                            onChange={(e) => setEditRoutine(e.target.value)}
+                          >
+                            <option value="anytime">Anytime</option>
+                            <option value="morning">Morning</option>
+                            <option value="afternoon">Afternoon</option>
+                            <option value="evening">Evening</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium mb-1 text-white">
+                            Kind
+                          </label>
+                          <select
+                            className="w-full border rounded p-2 bg-gray-700 text-gray-200 text-sm"
+                            value={editKind}
+                            onChange={(e) => setEditKind(e.target.value)}
+                          >
+                            <option value="binary">Binary</option>
+                            <option value="quantity">Quantity</option>
+                            <option value="timer">Timer</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium mb-1 text-white">
+                            Display Order
+                          </label>
+                          <input
+                            type="number"
+                            className="w-full border rounded p-2 text-sm"
+                            value={editDisplayOrder}
+                            onChange={(e) =>
+                              setEditDisplayOrder(Number(e.target.value))
+                            }
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium mb-1 text-white">
+                            Target Value
+                          </label>
+                          <input
+                            type="number"
+                            step="0.01"
+                            min="0"
+                            className="w-full border rounded p-2 text-sm"
+                            value={editTargetValue}
+                            onChange={(e) => setEditTargetValue(e.target.value)}
+                            placeholder="Optional"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium mb-1 text-white">
+                            Target Unit
+                          </label>
+                          <select
+                            className="w-full border rounded p-2 bg-gray-700 text-gray-200 text-sm"
+                            value={editTargetUnit}
+                            onChange={(e) => setEditTargetUnit(e.target.value)}
+                          >
+                            <option value="hours">hours</option>
+                            <option value="km">km</option>
+                            <option value="minutes">minutes</option>
+                            <option value="days">days</option>
+                            <option value="times">times</option>
+                            <option value="reps">reps</option>
+                          </select>
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium mb-1 text-white">
+                            Category (optional)
+                          </label>
+                          <select
+                            className="w-full border rounded p-2 bg-gray-700 text-gray-200 text-sm"
+                            value={editCategoryId}
+                            onChange={(e) => setEditCategoryId(e.target.value)}
+                          >
+                            <option value="">None</option>
+                            {categories.map((cat) => (
+                              <option key={cat.id} value={cat.id}>
+                                {cat.name}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                        <div className="sm:col-span-2">
+                          <label className="block text-sm font-medium mb-1 text-white">
+                            Description
+                          </label>
+                          <textarea
+                            className="w-full border rounded p-2 text-sm"
+                            rows={3}
+                            value={editTaskDescription}
+                            onChange={(e) =>
+                              setEditTaskDescription(e.target.value)
+                            }
+                          />
+                        </div>
+                      </div>
+                      <div className="flex gap-2 mt-3">
+                        <button
+                          className="btn btn-sm bg-blue-600 hover:bg-blue-700 text-white"
+                          onClick={() => saveEditedHabit(h.id)}
+                        >
+                          Save Changes
+                        </button>
+                        <button
+                          className="btn btn-sm"
+                          onClick={() => cancelEditingHabit()}
+                        >
+                          Cancel
+                        </button>
                       </div>
                     </div>
                   )}
                 </div>
-                <div className="flex gap-2 ml-4">
-                  {h.targetAchieved && (
-                    <button
-                      className="btn btn-sm bg-green-600 hover:bg-green-700 text-white"
-                      onClick={() => {
-                        setEditingTargetId(h.id);
-                        setNewTargetValue("");
-                        setNewTargetUnit(h.targetUnit || "hours");
-                      }}
-                    >
-                      New Target
-                    </button>
-                  )}
-                  <button
-                    className="btn btn-sm bg-blue-600 hover:bg-blue-700 text-white"
-                    onClick={() => startEditingHabit(h)}
-                  >
-                    Edit
-                  </button>
-                  <button
-                    className="btn btn-sm btn-error"
-                    onClick={() => deleteHabit(h.id)}
-                  >
-                    Delete
-                  </button>
-                </div>
-              </div>
-
-              {editingTargetId === h.id && (
-                <div className="mt-3 p-3 bg-gray-900 rounded border border-gray-600">
-                  <div className="text-white text-sm font-medium mb-2">
-                    Set New Target
-                  </div>
-                  <div className="grid grid-cols-2 gap-2">
-                    <div>
-                      <input
-                        type="number"
-                        step="0.01"
-                        min="0"
-                        className="w-full border rounded p-2 text-sm"
-                        placeholder="Target value"
-                        value={newTargetValue}
-                        onChange={(e) => setNewTargetValue(e.target.value)}
-                      />
-                    </div>
-                    <div>
-                      <select
-                        className="w-full border rounded p-2 bg-gray-700 text-gray-200 text-sm"
-                        value={newTargetUnit}
-                        onChange={(e) => setNewTargetUnit(e.target.value)}
-                      >
-                        <option value="hours">hours</option>
-                        <option value="km">km</option>
-                        <option value="minutes">minutes</option>
-                        <option value="days">days</option>
-                        <option value="times">times</option>
-                        <option value="reps">reps</option>
-                      </select>
-                    </div>
-                  </div>
-                  <div className="flex gap-2 mt-2">
-                    <button
-                      className="btn btn-sm bg-blue-600 hover:bg-blue-700 text-white"
-                      onClick={() => setNewTarget(h.id)}
-                    >
-                      Save
-                    </button>
-                    <button
-                      className="btn btn-sm"
-                      onClick={() => setEditingTargetId(null)}
-                    >
-                      Cancel
-                    </button>
-                  </div>
-                </div>
-              )}
-
-              {editingHabitId === h.id && (
-                <div className="mt-3 p-4 bg-gray-900 rounded border border-gray-600">
-                  <div className="text-white text-lg font-medium mb-3">
-                    Edit Habit
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                      <label className="block text-sm font-medium mb-1 text-white">
-                        Name *
-                      </label>
-                      <input
-                        type="text"
-                        className="w-full border rounded p-2 text-sm"
-                        value={editTaskName}
-                        onChange={(e) => setEditTaskName(e.target.value)}
-                        required
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium mb-1 text-white">
-                        Start Date *
-                      </label>
-                      <input
-                        type="date"
-                        className="w-full border rounded p-2 text-sm"
-                        value={editStartDate}
-                        onChange={(e) => setEditStartDate(e.target.value)}
-                        required
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium mb-1 text-white">
-                        Frequency (days) *
-                      </label>
-                      <input
-                        type="number"
-                        min="1"
-                        className="w-full border rounded p-2 text-sm"
-                        value={editFrequencyOfTask}
-                        onChange={(e) => setEditFrequencyOfTask(e.target.value)}
-                        required
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium mb-1 text-white">
-                        Routine
-                      </label>
-                      <select
-                        className="w-full border rounded p-2 bg-gray-700 text-gray-200 text-sm"
-                        value={editRoutine}
-                        onChange={(e) => setEditRoutine(e.target.value)}
-                      >
-                        <option value="anytime">Anytime</option>
-                        <option value="morning">Morning</option>
-                        <option value="afternoon">Afternoon</option>
-                        <option value="evening">Evening</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium mb-1 text-white">
-                        Kind
-                      </label>
-                      <select
-                        className="w-full border rounded p-2 bg-gray-700 text-gray-200 text-sm"
-                        value={editKind}
-                        onChange={(e) => setEditKind(e.target.value)}
-                      >
-                        <option value="binary">Binary</option>
-                        <option value="quantity">Quantity</option>
-                        <option value="timer">Timer</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium mb-1 text-white">
-                        Display Order
-                      </label>
-                      <input
-                        type="number"
-                        className="w-full border rounded p-2 text-sm"
-                        value={editDisplayOrder}
-                        onChange={(e) => setEditDisplayOrder(Number(e.target.value))}
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium mb-1 text-white">
-                        Target Value
-                      </label>
-                      <input
-                        type="number"
-                        step="0.01"
-                        min="0"
-                        className="w-full border rounded p-2 text-sm"
-                        value={editTargetValue}
-                        onChange={(e) => setEditTargetValue(e.target.value)}
-                        placeholder="Optional"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium mb-1 text-white">
-                        Target Unit
-                      </label>
-                      <select
-                        className="w-full border rounded p-2 bg-gray-700 text-gray-200 text-sm"
-                        value={editTargetUnit}
-                        onChange={(e) => setEditTargetUnit(e.target.value)}
-                      >
-                        <option value="hours">hours</option>
-                        <option value="km">km</option>
-                        <option value="minutes">minutes</option>
-                        <option value="days">days</option>
-                        <option value="times">times</option>
-                        <option value="reps">reps</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium mb-1 text-white">
-                        Category (optional)
-                      </label>
-                      <select
-                        className="w-full border rounded p-2 bg-gray-700 text-gray-200 text-sm"
-                        value={editCategoryId}
-                        onChange={(e) => setEditCategoryId(e.target.value)}
-                      >
-                        <option value="">None</option>
-                        {categories.map((cat) => (
-                          <option key={cat.id} value={cat.id}>
-                            {cat.name}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
-                    <div className="sm:col-span-2">
-                      <label className="block text-sm font-medium mb-1 text-white">
-                        Description
-                      </label>
-                      <textarea
-                        className="w-full border rounded p-2 text-sm"
-                        rows={3}
-                        value={editTaskDescription}
-                        onChange={(e) => setEditTaskDescription(e.target.value)}
-                      />
-                    </div>
-                  </div>
-                  <div className="flex gap-2 mt-3">
-                    <button
-                      className="btn btn-sm bg-blue-600 hover:bg-blue-700 text-white"
-                      onClick={() => saveEditedHabit(h.id)}
-                    >
-                      Save Changes
-                    </button>
-                    <button
-                      className="btn btn-sm"
-                      onClick={() => cancelEditingHabit()}
-                    >
-                      Cancel
-                    </button>
-                  </div>
-                </div>
-              )}
-            </div>
-          ))}
+              ))}
           </div>
         ))
       )}

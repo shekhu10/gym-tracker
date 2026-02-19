@@ -54,15 +54,15 @@ export function WeeklyPlanForm({
 
   return (
     <div className="space-y-4">
-      <div className="bg-black border border-gray-600 p-4 rounded-lg shadow-sm">
-        <label className="block text-sm font-medium mb-1 text-white">
+      <div className="glass-card rounded-xl p-6">
+        <label className="block text-sm font-medium mb-2 text-gray-300">
           Workout Day Name
         </label>
         <input
           type="text"
           value={plan.workoutDay}
           onChange={(e) => update({ workoutDay: e.target.value })}
-          className="w-full border border-gray-600 rounded p-2 bg-gray-800 text-white focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+          className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all placeholder:text-gray-600"
           placeholder="Enter workout day name"
         />
       </div>
@@ -109,7 +109,7 @@ function ExerciseList({
       {exercises.map((ex, idx) => (
         <div
           key={idx}
-          className="border border-gray-600 rounded p-4 mb-4 bg-black shadow-sm"
+          className="glass-card rounded-xl p-6 mb-4 hover:bg-white/5 transition-all"
         >
           <div className="flex justify-between items-center mb-3">
             <span className="font-medium text-white">Exercise {idx + 1}</span>
@@ -180,7 +180,7 @@ function ExerciseForm({
               } as CircuitExercise);
             }
           }}
-          className="border border-gray-600 rounded p-2 bg-gray-800 text-white focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+          className="bg-white/5 border border-white/10 rounded-lg p-2 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all appearance-none"
         >
           <option value="single" className="bg-gray-800 text-white">
             Single
@@ -197,7 +197,7 @@ function ExerciseForm({
           type="text"
           value={exercise.name}
           onChange={(e) => update({ name: e.target.value })}
-          className="w-full border border-gray-600 rounded p-2 bg-gray-800 text-white focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+          className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all placeholder:text-gray-600"
           placeholder="Enter exercise name"
         />
       </div>
@@ -247,7 +247,7 @@ function SingleFields({
             onChange={(e) =>
               update({ restBetweenSets: Number(e.target.value) })
             }
-            className="w-full border border-gray-600 rounded p-2 bg-gray-800 text-white focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+            className="w-full bg-white/5 border border-white/10 rounded-lg p-2 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
             placeholder="0"
           />
         </div>
@@ -272,7 +272,7 @@ function SingleFields({
         {ex.sets.map((s, idx) => (
           <div
             key={idx}
-            className="border border-gray-600 p-3 mb-3 rounded bg-gray-900 shadow-sm"
+            className="border border-white/10 p-4 mb-3 rounded-xl bg-white/5"
           >
             {"type" in s && s.type === "strip" ? (
               <StripSetEditor
@@ -319,7 +319,7 @@ function NormalSetEditor({
           placeholder="Reps"
           value={set.reps}
           onChange={(e) => onChange({ ...set, reps: Number(e.target.value) })}
-          className="w-20 border border-gray-600 rounded p-2 bg-gray-800 text-white focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+          className="w-20 bg-black/40 border border-white/10 rounded p-2 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
         />
         <span className="text-gray-300">×</span>
         <input
@@ -327,14 +327,14 @@ function NormalSetEditor({
           placeholder="Weight"
           value={set.weight}
           onChange={(e) => onChange({ ...set, weight: Number(e.target.value) })}
-          className="w-24 border border-gray-600 rounded p-2 bg-gray-800 text-white focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+          className="w-24 bg-black/40 border border-white/10 rounded p-2 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
         />
       </div>
       <div className="flex items-center gap-2">
         <select
           value={set.type}
           onChange={(e) => onChange({ ...set, type: e.target.value as any })}
-          className="border border-gray-600 rounded p-2 bg-gray-800 text-white focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+          className="bg-black/40 border border-white/10 rounded p-2 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none appearance-none"
         >
           <option value="warmup" className="bg-gray-800 text-white">
             Warmup
@@ -388,7 +388,7 @@ function StripSetEditor({
       {strip.stripSets.map((ss, idx) => (
         <div
           key={idx}
-          className="flex flex-col sm:flex-row gap-3 items-start sm:items-end mb-3 p-3 border border-gray-600 rounded bg-gray-800"
+          className="flex flex-col sm:flex-row gap-3 items-start sm:items-end mb-3 p-3 border border-white/10 rounded-lg bg-black/40"
         >
           <div className="flex items-center gap-2">
             <input
@@ -398,7 +398,7 @@ function StripSetEditor({
               onChange={(e) =>
                 updateStrip(idx, { ...ss, reps: Number(e.target.value) })
               }
-              className="w-20 border border-gray-600 rounded p-2 bg-gray-700 text-white focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+              className="w-20 bg-black/60 border border-white/10 rounded p-2 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
             />
             <span className="text-gray-300">×</span>
             <input
@@ -408,7 +408,7 @@ function StripSetEditor({
               onChange={(e) =>
                 updateStrip(idx, { ...ss, weight: Number(e.target.value) })
               }
-              className="w-24 border border-gray-600 rounded p-2 bg-gray-700 text-white focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+              className="w-24 bg-black/60 border border-white/10 rounded p-2 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
             />
           </div>
           <Button
@@ -470,7 +470,7 @@ function CircuitFields({
             type="number"
             value={ex.rounds}
             onChange={(e) => update({ rounds: Number(e.target.value) })}
-            className="w-full border border-gray-600 rounded p-2 bg-gray-800 text-white focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+            className="w-full bg-white/5 border border-white/10 rounded-lg p-2 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
             placeholder="0"
           />
         </div>
@@ -484,7 +484,7 @@ function CircuitFields({
             onChange={(e) =>
               update({ restBetweenExercises: Number(e.target.value) })
             }
-            className="w-full border border-gray-600 rounded p-2 bg-gray-800 text-white focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+            className="w-full bg-white/5 border border-white/10 rounded-lg p-2 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
             placeholder="0"
           />
         </div>
@@ -498,7 +498,7 @@ function CircuitFields({
             onChange={(e) =>
               update({ restBetweenRounds: Number(e.target.value) })
             }
-            className="w-full border border-gray-600 rounded p-2 bg-gray-800 text-white focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+            className="w-full bg-white/5 border border-white/10 rounded-lg p-2 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
             placeholder="0"
           />
         </div>
@@ -512,7 +512,7 @@ function CircuitFields({
             onChange={(e) =>
               update({ restAfterExercise: Number(e.target.value) })
             }
-            className="w-full border border-gray-600 rounded p-2 bg-gray-800 text-white focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+            className="w-full bg-white/5 border border-white/10 rounded-lg p-2 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
             placeholder="0"
           />
         </div>
@@ -523,7 +523,7 @@ function CircuitFields({
         {ex.exercises.map((ce, idx) => (
           <div
             key={idx}
-            className="border border-gray-600 p-4 mb-4 rounded bg-gray-900 shadow-sm"
+            className="border border-white/10 p-4 mb-4 rounded-xl bg-white/5 shadow-sm"
           >
             <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center mb-3">
               <input
@@ -533,7 +533,7 @@ function CircuitFields({
                 onChange={(e) =>
                   updateNestedExercise(idx, { ...ce, name: e.target.value })
                 }
-                className="flex-1 border border-gray-600 rounded p-2 bg-gray-800 text-white focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                className="flex-1 bg-black/40 border border-white/10 rounded-lg p-2 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
               />
               <Button
                 size="sm"

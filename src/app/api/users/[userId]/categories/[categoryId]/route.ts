@@ -24,10 +24,7 @@ export async function PUT(req: Request, { params }: Context) {
     });
 
     if (!updated)
-      return NextResponse.json(
-        { error: "Nothing to update" },
-        { status: 400 },
-      );
+      return NextResponse.json({ error: "Nothing to update" }, { status: 400 });
 
     return NextResponse.json(updated);
   } catch (error: any) {
@@ -49,4 +46,3 @@ export async function DELETE(_: Request, { params }: Context) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   return NextResponse.json(deleted);
 }
-

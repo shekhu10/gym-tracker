@@ -373,7 +373,9 @@ export const tasksDb = {
 
   // Get due tasks (nextExecutionDate <= asOfDate). If nextExecutionDate is NULL, fallback to startDate
   async findDue(userId: number, asOfDate?: string) {
-    const comparisonDate = asOfDate ? asOfDate : new Date().toLocaleDateString("en-CA");
+    const comparisonDate = asOfDate
+      ? asOfDate
+      : new Date().toLocaleDateString("en-CA");
     // Cast DATE columns to TEXT and compare as strings to avoid timezone issues
     const results = await sql`
       SELECT id, "userId", "taskName", "taskDescription",
@@ -393,7 +395,9 @@ export const tasksDb = {
 
   // Get due tasks with category info
   async findDueWithCategories(userId: number, asOfDate?: string) {
-    const comparisonDate = asOfDate ? asOfDate : new Date().toLocaleDateString("en-CA");
+    const comparisonDate = asOfDate
+      ? asOfDate
+      : new Date().toLocaleDateString("en-CA");
     // Cast DATE columns to TEXT and compare as strings to avoid timezone issues
     const results = await sql`
       SELECT 

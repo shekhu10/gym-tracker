@@ -152,7 +152,7 @@ export default function CategoriesClient({
   return (
     <div className="space-y-6">
       {/* Create New Category */}
-      <div className="bg-gray-800 border border-gray-600 rounded-lg p-4 shadow-sm">
+      <div className="glass-card rounded-xl p-6">
         <h2 className="text-lg font-medium text-white mb-3">
           Create New Category
         </h2>
@@ -186,10 +186,7 @@ export default function CategoriesClient({
             </select>
           </div>
         </div>
-        <button
-          className="btn btn-primary mt-3"
-          onClick={createCategory}
-        >
+        <button className="btn btn-primary mt-3" onClick={createCategory}>
           Create Category
         </button>
       </div>
@@ -202,14 +199,16 @@ export default function CategoriesClient({
         ) : error ? (
           <p className="text-red-500">{error}</p>
         ) : categories.length === 0 ? (
-          <div className="text-center py-8 bg-gray-800 border border-gray-600 rounded-lg">
-            <p className="text-gray-400">No categories yet. Create one above!</p>
+          <div className="text-center py-12 text-gray-400 glass-card rounded-xl">
+            <p className="text-gray-400">
+              No categories yet. Create one above!
+            </p>
           </div>
         ) : (
           categories.map((cat) => (
             <div
               key={cat.id}
-              className="bg-gray-800 border border-gray-600 rounded-lg p-4"
+              className="glass-card rounded-xl p-4 transition-all hover:translate-x-1"
             >
               {editingId === cat.id ? (
                 <>
@@ -291,4 +290,3 @@ export default function CategoriesClient({
     </div>
   );
 }
-

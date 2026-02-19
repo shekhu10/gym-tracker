@@ -21,38 +21,44 @@ export default async function UserGymPage({ params }: Props) {
 
   return (
     <main className="p-4 sm:p-6 max-w-3xl mx-auto space-y-6">
-      <div className="bg-gray-800 border border-gray-600 rounded-lg p-6 shadow-sm">
-        <h1 className="text-2xl sm:text-3xl font-semibold text-white mb-2">
+      <div className="glass-card rounded-2xl p-8 mb-8 flex flex-col items-center text-center animate-fade-in">
+        <h1 className="text-3xl sm:text-4xl font-bold text-white mb-2">
           {user.name}&apos;s Gym
         </h1>
-        <p className="text-gray-300">Access plans, logs, and history</p>
+        <p className="text-gray-400 text-lg">Access plans, logs, and history</p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Link
           href={`/users/${user.id}/gym/plan`}
-          className="card bg-gray-800 border border-gray-600 p-6 hover:bg-gray-700 transition-colors shadow-sm"
+          className="group glass-card p-6 hover:bg-white/5 transition-all rounded-xl"
         >
-          <h2 className="card-title mb-2 text-white">Weekly Plan</h2>
-          <p className="text-gray-300">
+          <h2 className="card-title mb-2 text-white group-hover:text-blue-400 transition-colors">
+            Weekly Plan
+          </h2>
+          <p className="text-gray-400">
             View & edit {user.name}&apos;s weekly workout plan
           </p>
         </Link>
 
         <Link
           href={`/users/${user.id}/gym/log`}
-          className="card bg-gray-800 border border-gray-600 p-6 hover:bg-gray-700 transition-colors shadow-sm"
+          className="group glass-card p-6 hover:bg-white/5 transition-all rounded-xl"
         >
-          <h2 className="card-title mb-2 text-white">Log Workout</h2>
-          <p className="text-gray-300">Log workouts for {user.name}</p>
+          <h2 className="card-title mb-2 text-white group-hover:text-blue-400 transition-colors">
+            Log Workout
+          </h2>
+          <p className="text-gray-400">Log workouts for {user.name}</p>
         </Link>
 
         <Link
           href={`/users/${user.id}/gym/history`}
-          className="card bg-gray-800 border border-gray-600 p-6 hover:bg-gray-700 transition-colors shadow-sm"
+          className="group glass-card p-6 hover:bg-white/5 transition-all rounded-xl"
         >
-          <h2 className="card-title mb-2 text-white">History</h2>
-          <p className="text-gray-300">View workout history</p>
+          <h2 className="card-title mb-2 text-white group-hover:text-blue-400 transition-colors">
+            History
+          </h2>
+          <p className="text-gray-400">View workout history</p>
         </Link>
       </div>
     </main>

@@ -16,10 +16,10 @@ export async function GET(req: Request, { params }: Context) {
 export async function POST(req: Request, { params }: Context) {
   const userId = Number((await params).userId);
   const body = await req.json();
-  
+
   const errors: string[] = [];
   if (!body?.name) errors.push("name is required");
-  
+
   if (errors.length)
     return NextResponse.json({ error: errors.join(", ") }, { status: 400 });
 
@@ -40,4 +40,3 @@ export async function POST(req: Request, { params }: Context) {
     throw error;
   }
 }
-

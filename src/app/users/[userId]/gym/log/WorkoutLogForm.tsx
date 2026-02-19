@@ -96,13 +96,17 @@ export function WorkoutLogForm({
   return (
     <div className="space-y-6">
       {/* Workout metadata */}
-      <div className="bg-black border border-gray-600 p-4 rounded-lg space-y-3 shadow-sm">
+      <div className="glass-card rounded-xl p-6 sm:p-8 space-y-4">
         <div>
-          <label className="block text-sm font-medium mb-1 text-white">
+          <label className="block text-sm font-medium mb-2 text-gray-300">
             Workout Day
           </label>
-          <div className="w-full border rounded p-2 bg-gray-700 text-white">
-            {log.workoutDay || "No workout day specified"}
+          <div className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white">
+            {log.workoutDay || (
+              <span className="text-gray-500 italic">
+                No workout day specified
+              </span>
+            )}
           </div>
         </div>
       </div>
@@ -116,7 +120,7 @@ export function WorkoutLogForm({
           <select
             value={currentExerciseIdx}
             onChange={(e) => setCurrentExerciseIdx(Number(e.target.value))}
-            className="w-full border border-gray-600 rounded-lg p-3 bg-gray-800 text-white focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+            className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all appearance-none"
           >
             {log.exercises.map((exercise, index) => (
               <option
@@ -232,7 +236,7 @@ function ExerciseLogEditor({
 
   if (exercise.type === "circuit") {
     return (
-      <div className="border border-blue-400 rounded-lg p-4 bg-black shadow-sm">
+      <div className="border border-blue-400/50 rounded-xl p-6 bg-black/40 glass-card">
         <div className="mb-3 flex justify-between items-center">
           <h4 className="font-semibold text-blue-300">
             Circuit: {exercise.name}
@@ -263,7 +267,7 @@ function ExerciseLogEditor({
 
         <div className="space-y-2">
           {/* Sets summary for circuit */}
-          <div className="bg-gray-800 border border-gray-600 rounded p-3 mb-3">
+          <div className="bg-white/5 border border-white/10 rounded-lg p-4 mb-4">
             <div className="flex flex-wrap gap-4 text-sm">
               <div className="flex items-center gap-2">
                 <span className="w-3 h-3 bg-green-500 rounded-full"></span>
@@ -406,7 +410,9 @@ function SingleExerciseLogEditor({
   const borderColor = "border-gray-600";
 
   return (
-    <div className={`border rounded-lg p-4 ${bgColor} ${borderColor}`}>
+    <div
+      className={`border rounded-xl p-6 ${isInCircuit ? "bg-white/5" : "glass-card"} ${borderColor}`}
+    >
       <div className="mb-3 flex justify-between items-center">
         <h4 className="font-semibold text-white">{exercise.name}</h4>
       </div>
@@ -438,7 +444,7 @@ function SingleExerciseLogEditor({
 
       <div className="space-y-2">
         {/* Sets summary */}
-        <div className="bg-gray-800 border border-gray-600 rounded p-3 mb-3">
+        <div className="bg-white/5 border border-white/10 rounded-lg p-4 mb-4">
           <div className="flex flex-wrap gap-4 text-sm">
             <div className="flex items-center gap-2">
               <span className="w-3 h-3 bg-green-500 rounded-full"></span>
@@ -532,7 +538,7 @@ function SetLogEditor({
   if (set.type === "strip") {
     console.log("Rendering strip set:", JSON.stringify(set, null, 2));
     return (
-      <div className="border border-orange-400 rounded p-3 bg-black shadow-sm">
+      <div className="border border-orange-400/50 rounded-xl p-4 bg-black/40 shadow-sm">
         <div className="flex items-center justify-between mb-2">
           <span className="font-medium text-orange-300">
             Set {setNumber} - Strip Set
@@ -679,7 +685,7 @@ function SetLogEditor({
 
   // Regular set
   return (
-    <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3 p-2 border border-gray-600 rounded bg-gray-900">
+    <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3 p-3 border border-white/10 rounded-lg bg-black/40">
       <span className="text-sm font-medium w-12 text-white">
         Set {setNumber}
       </span>
@@ -690,7 +696,7 @@ function SetLogEditor({
           onChange={(e) =>
             onChange({ ...set, reps: Number(e.target.value) || 0 })
           }
-          className="w-16 border border-gray-600 rounded px-2 py-1 bg-gray-800 text-white"
+          className="w-16 bg-black/60 border border-white/10 rounded px-2 py-1.5 text-white focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all"
           placeholder="Reps"
         />
         <span className="text-sm">×</span>
@@ -700,7 +706,7 @@ function SetLogEditor({
           onChange={(e) =>
             onChange({ ...set, weight: Number(e.target.value) || 0 })
           }
-          className="w-20 border border-gray-600 rounded px-2 py-1 bg-gray-800 text-white"
+          className="w-20 bg-black/60 border border-white/10 rounded px-2 py-1.5 text-white focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all"
           placeholder="Weight"
         />
       </div>

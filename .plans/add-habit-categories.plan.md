@@ -1,11 +1,13 @@
 # Add Habit Categories Feature
 
 ## Overview
+
 Add support for user-defined categories to organize habits (e.g., study, food, exercise, hair growth). Users can create, edit, and delete their own categories, and assign habits to categories.
 
 ## Database Changes
 
 ### 1. Create `habit_categories` Table
+
 **Migration:** Create new migration file
 
 ```sql
@@ -21,7 +23,7 @@ CREATE TABLE IF NOT EXISTS "habit_categories" (
 );
 
 -- Foreign key to User
-ALTER TABLE "habit_categories" ADD CONSTRAINT "habit_categories_userId_fkey" 
+ALTER TABLE "habit_categories" ADD CONSTRAINT "habit_categories_userId_fkey"
     FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- Index for performance
@@ -32,13 +34,14 @@ CREATE UNIQUE INDEX "habit_categories_userId_name_key" ON "habit_categories"("us
 ```
 
 ### 2. Add `categoryId` to `tasks` Table
+
 **Migration:** Add to existing tasks table
 
 ```sql
 ALTER TABLE tasks ADD COLUMN IF NOT EXISTS "categoryId" INTEGER;
 
 -- Foreign key to habit_categories (nullable, so habits can exist without a category)
-ALTER TABLE tasks ADD CONSTRAINT "tasks_categoryId_fkey" 
+ALTER TABLE tasks ADD CONSTRAINT "tasks_categoryId_fkey"
     FOREIGN KEY ("categoryId") REFERENCES "habit_categories"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- Index for performance
@@ -50,6 +53,7 @@ CREATE INDEX "tasks_categoryId_idx" ON tasks("categoryId");
 ### 3. Database Operations (`src/lib/db.ts`)
 
 Add `habitCategoriesDb` object with:
+
 - `findMany(userId)` - Get all categories for a user
 - `findUnique(id)` - Get one category by id
 - `create(userId, data)` - Create new category
@@ -57,22 +61,26 @@ Add `habitCategoriesDb` object with:
 - `delete(id)` - Delete category (sets categoryId to NULL on related habits)
 
 Update `tasksDb`:
+
 - Add `categoryId` to all SELECT queries
 - Add `categoryId` to create() and update() methods
 
 ### 4. Categories API Routes
 
 **File:** `src/app/api/users/[userId]/categories/route.ts`
+
 - `GET` - List all categories for user
 - `POST` - Create new category (validate name uniqueness per user)
 
 **File:** `src/app/api/users/[userId]/categories/[categoryId]/route.ts`
+
 - `PUT` - Update category
 - `DELETE` - Delete category
 
 ### 5. Update Habits API
 
 **File:** `src/app/api/users/[userId]/habits/route.ts`
+
 - Accept `categoryId` in POST request body (optional)
 
 ## Frontend Implementation
@@ -80,11 +88,13 @@ Update `tasksDb`:
 ### 6. Category Management Page
 
 **File:** `src/app/users/[userId]/categories/page.tsx`
+
 - Display all user's categories
 - Create new category form
 - Edit/Delete category buttons
 
 **File:** `src/app/users/[userId]/categories/CategoriesClient.tsx`
+
 - Client component with state management
 - Form for creating categories (name, optional color)
 - List of existing categories with edit/delete actions
@@ -93,6 +103,7 @@ Update `tasksDb`:
 ### 7. Update CreateHabitForm
 
 **File:** `src/app/users/[userId]/habits/create/CreateHabitForm.tsx`
+
 - Fetch user's categories on component mount
 - Add category dropdown field (optional, with "None" option)
 - Send `categoryId` when creating habit
@@ -100,6 +111,7 @@ Update `tasksDb`:
 ### 8. Update HabitsClient
 
 **File:** `src/app/users/[userId]/habits/HabitsClient.tsx`
+
 - Update `HabitTask` interface to include `categoryId` and `categoryName`
 - Display category name for each habit (with optional color badge)
 - Add category dropdown to edit form
@@ -108,12 +120,14 @@ Update `tasksDb`:
 ### 9. Update LogsClient (Optional Enhancement)
 
 **File:** `src/app/users/[userId]/habits/logs/LogsClient.tsx`
+
 - Update `Task` interface to include category info
 - Display category in habit dropdown if needed
 
 ### 10. Navigation Update
 
 **File:** `src/app/users/[userId]/habits/page.tsx`
+
 - Add "Manage Categories" link/button to navigate to categories page
 
 ## User Experience Flow
@@ -142,4 +156,3 @@ Update `tasksDb`:
 - Filter/search habits by category
 - Category statistics (habit count, completion rate)
 - Default categories for new users
-

@@ -10,8 +10,8 @@ export const dynamic = "force-dynamic";
 export async function GET(req: Request, { params }: Context) {
   const userId = Number((await params).userId);
   const url = new URL(req.url);
-  const asOf = url.searchParams.get('asOf');
-  
+  const asOf = url.searchParams.get("asOf");
+
   if (asOf && /^\d{4}-\d{2}-\d{2}$/.test(asOf)) {
     // Return only due tasks for the specified date with category info
     const tasks = await tasksDb.findDueWithCategories(userId, asOf);

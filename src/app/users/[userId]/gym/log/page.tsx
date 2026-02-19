@@ -2,6 +2,8 @@
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
+import { WorkoutTimer } from "./WorkoutTimer";
+
 import {
   WorkoutLogForm,
   WorkoutLog,
@@ -61,9 +63,9 @@ export default function WorkoutLogPage() {
     setLoading(true);
 
     // Fetch both plan and previous week's log data in parallel
-    const planPromise = fetch(`/api/users/${userId}/gym/plans/${selectedDay}`).then(
-      (r) => (r.ok ? r.json() : null),
-    );
+    const planPromise = fetch(
+      `/api/users/${userId}/gym/plans/${selectedDay}`,
+    ).then((r) => (r.ok ? r.json() : null));
 
     const dayName = dayLabels[selectedDay];
     // Convert full day name to short format for database query
@@ -412,33 +414,38 @@ export default function WorkoutLogPage() {
 
   return (
     <div className="container-page pb-20">
+      <WorkoutTimer />
       <h1 className="text-2xl font-bold mb-4">Workout Log</h1>
 
       {/* Date and Day Selection */}
-      <div className="bg-black border border-gray-600 p-4 rounded-lg mb-6 shadow-sm">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="glass-card rounded-xl p-6 sm:p-8 mb-8 animate-fade-in">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div>
-            <label className="block text-sm font-medium mb-1 text-white">
+            <label className="block text-sm font-medium mb-2 text-gray-300">
               Date
             </label>
             <input
               type="date"
               value={currentLog.date}
               onChange={(e) => handleDateChange(e.target.value)}
-              className="w-full border rounded p-2"
+              className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium mb-1 text-white">
+            <label className="block text-sm font-medium mb-2 text-gray-300">
               Workout Day
             </label>
             <select
               value={selectedDay}
               disabled
-              className="w-full border rounded p-2 bg-gray-700 text-gray-300 cursor-not-allowed"
+              className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-gray-400 cursor-not-allowed appearance-none"
             >
               {dayKeys.map((day) => (
-                <option key={day} value={day}>
+                <option
+                  key={day}
+                  value={day}
+                  className="bg-gray-900 text-white"
+                >
                   {dayLabels[day]}
                 </option>
               ))}

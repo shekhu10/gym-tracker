@@ -63,7 +63,7 @@ export default function LogsHistoryClient({
 
   return (
     <div className="space-y-6">
-      <div className="bg-black border border-gray-600 p-4 rounded-lg shadow-sm">
+      <div className="glass-card rounded-xl p-6">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label className="block text-sm font-medium mb-1 text-white">
@@ -94,11 +94,12 @@ export default function LogsHistoryClient({
           {logs.map((l) => (
             <div
               key={l.id}
-              className="bg-gray-800 border border-gray-600 rounded-lg p-4"
+              className="glass-card rounded-xl p-4 hover:bg-white/5 transition-colors"
             >
               <div className="flex items-center justify-between">
                 <div className="text-white text-sm">
-                  #{l.id} • {l.habitName || "Unknown Habit"} • {l.status} • {l.localDate}
+                  #{l.id} • {l.habitName || "Unknown Habit"} • {l.status} •{" "}
+                  {l.localDate}
                 </div>
                 <div className="text-gray-400 text-xs">{l.source}</div>
               </div>

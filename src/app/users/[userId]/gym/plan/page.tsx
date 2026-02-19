@@ -61,7 +61,9 @@ export default function WeeklyPlanPage() {
   const clearCurrent = async () => {
     if (!confirm("Clear this day's plan?")) return;
     setLoading(true);
-    await fetch(`/api/users/${userId}/gym/plans/${selected}`, { method: "DELETE" });
+    await fetch(`/api/users/${userId}/gym/plans/${selected}`, {
+      method: "DELETE",
+    });
     setPlans((prev) => ({ ...prev, [selected]: null }));
     setLoading(false);
   };
@@ -71,30 +73,38 @@ export default function WeeklyPlanPage() {
       <h1 className="text-2xl font-bold mb-4">Weekly Plan</h1>
 
       {/* Day Selection */}
-      <div className="bg-black border border-gray-600 p-4 rounded-lg mb-6 shadow-sm">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="glass-card rounded-xl p-6 sm:p-8 mb-8 animate-fade-in">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div>
-            <label className="block text-sm font-medium mb-1 text-white">
+            <label className="block text-sm font-medium mb-2 text-gray-300">
               Selected Day
             </label>
             <select
               value={selected}
               onChange={(e) => setSelected(e.target.value as DayKey)}
-              className="w-full border rounded p-2 bg-gray-800 text-white focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+              className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all appearance-none"
             >
               {dayKeys.map((day) => (
-                <option key={day} value={day}>
+                <option
+                  key={day}
+                  value={day}
+                  className="bg-gray-900 text-white"
+                >
                   {dayLabels[day]}
                 </option>
               ))}
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium mb-1 text-white">
+            <label className="block text-sm font-medium mb-2 text-gray-300">
               Current Plan
             </label>
-            <div className="w-full border rounded p-2 bg-gray-700 text-white">
-              {currentPlan.workoutDay || "No workout day specified"}
+            <div className="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white min-h-[46px] flex items-center">
+              {currentPlan.workoutDay || (
+                <span className="text-gray-500 italic">
+                  No workout day specified
+                </span>
+              )}
             </div>
           </div>
         </div>

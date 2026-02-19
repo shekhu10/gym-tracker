@@ -23,9 +23,10 @@ export default async function CreateHabitPage({ params }: Props) {
     <div className="container-page pb-20">
       <h1 className="text-2xl font-bold mb-4">Create Habit</h1>
 
-      <div className="bg-black border border-gray-600 p-4 rounded-lg mb-6 shadow-sm">
-        <p className="text-gray-200">
-          Fill in the details to create a habit for {user.name}.
+      <div className="glass-card rounded-xl p-6 mb-8 animate-fade-in">
+        <p className="text-gray-300 text-lg">
+          Fill in the details to create a habit for{" "}
+          <span className="text-blue-400 font-semibold">{user.name}</span>.
         </p>
       </div>
 

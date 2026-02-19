@@ -12,12 +12,25 @@ export default async function HabitLogsPage({ params }: Props) {
   const { userId } = await params;
   const user = await userDb.findUnique(Number(userId));
   if (!user) notFound();
-  const tasks = await tasksDb.findDue(Number(userId));
+  const rawTasks = await tasksDb.findDue(Number(userId));
+  const tasks = rawTasks.map((t) => ({
+    id: t.id,
+    taskName: t.taskName,
+    targetValue: t.targetValue,
+    targetUnit: t.targetUnit,
+    currentProgress: t.currentProgress,
+    targetAchieved: t.targetAchieved,
+    categoryId: t.categoryId,
+    frequencyOfTask: t.frequencyOfTask,
+    routine: t.routine,
+  }));
   return (
     <div className="container-page pb-20">
       <h1 className="text-2xl font-bold mb-4">Habit Logs</h1>
-      <div className="bg-black border border-gray-600 p-4 rounded-lg mb-6 shadow-sm">
-        <p className="text-gray-200">Create and view logs for your habits.</p>
+      <div className="glass-card rounded-xl p-6 mb-8 animate-fade-in">
+        <p className="text-gray-300 text-lg">
+          Create and view logs for your habits.
+        </p>
       </div>
       <LogsClient userId={Number(userId)} tasks={tasks} />
     </div>

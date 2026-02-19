@@ -52,4 +52,3 @@ export async function POST(req: Request, { params }: Context) {
 
   return NextResponse.json(updated, { status: 200 });
 }
-

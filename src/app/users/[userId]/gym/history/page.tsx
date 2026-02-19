@@ -68,7 +68,7 @@ export default function HistoryPage() {
   }, {});
 
   return (
-    <div className="p-4 max-w-3xl mx-auto bg-black min-h-screen">
+    <div className="container-page pb-20">
       <h1 className="text-2xl font-bold mb-4 text-white">Workout History</h1>
       {error && <p className="text-red-400 mb-4">{error}</p>}
       {Object.keys(grouped).length === 0 && (
@@ -77,50 +77,51 @@ export default function HistoryPage() {
       {Object.entries(grouped)
         .sort(([a], [b]) => (a > b ? -1 : 1))
         .map(([date, logs]) => (
-          <div
-            key={date}
-            className="mb-6 bg-gray-900 p-4 rounded-lg border border-gray-600"
-          >
-            <h2 className="text-xl font-semibold mb-2 text-white">
+          <div key={date} className="mb-8 animate-fade-in">
+            <h2 className="text-lg font-medium mb-3 text-gray-400 ml-1">
               {formatDate(date)}
             </h2>
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="text-left border-b border-gray-600">
-                  <th className="pr-2 py-1 text-gray-300">Plan</th>
-                  <th className="pr-2 py-1 text-gray-300">Day</th>
-                  <th className="pr-2 py-1 text-gray-300">Sets Logged</th>
-                  <th className="py-1 text-gray-300">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {logs.map((log) => (
-                  <tr key={log.id} className="border-t border-gray-700">
-                    <td className="pr-2 py-1">
+            <div className="space-y-3">
+              {logs.map((log) => (
+                <div
+                  key={log.id}
+                  className="glass-card p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-white/5 transition-all group"
+                >
+                  <div className="flex-1">
+                    <div className="flex items-center gap-3 mb-1">
                       <a
                         href={`/users/${userId}/gym/history/${log.id}`}
-                        className="text-blue-400 underline hover:text-blue-300"
+                        className="text-lg font-semibold text-white hover:text-blue-400 transition-colors"
                       >
                         {log.planName}
                       </a>
-                    </td>
-                    <td className="pr-2 py-1 text-gray-200">{log.dayName}</td>
-                    <td className="pr-2 py-1 text-gray-200">
-                      {totalSets(log.entries)}
-                    </td>
-                    <td className="py-1">
-                      <button
-                        onClick={() => handleDelete(log.id)}
-                        disabled={deleting === log.id}
-                        className="px-2 py-1 text-xs bg-red-600 text-white rounded hover:bg-red-700 disabled:bg-red-400 disabled:cursor-not-allowed"
-                      >
-                        {deleting === log.id ? "Deleting..." : "Delete"}
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                      <span className="text-xs px-2 py-0.5 rounded-full bg-white/10 text-gray-300">
+                        {log.dayName}
+                      </span>
+                    </div>
+                    <div className="text-sm text-gray-400">
+                      {totalSets(log.entries)} sets completed
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <button
+                      onClick={() => handleDelete(log.id)}
+                      disabled={deleting === log.id}
+                      className="px-3 py-1.5 text-sm text-red-400 hover:text-red-300 hover:bg-red-400/10 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed opacity-0 group-hover:opacity-100 focus:opacity-100"
+                    >
+                      {deleting === log.id ? "Deleting..." : "Delete"}
+                    </button>
+                    <a
+                      href={`/users/${userId}/gym/history/${log.id}`}
+                      className="px-4 py-2 text-sm bg-white/5 hover:bg-white/10 text-white rounded-lg transition-colors"
+                    >
+                      View Details
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         ))}
     </div>

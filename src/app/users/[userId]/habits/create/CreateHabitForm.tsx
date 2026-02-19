@@ -73,14 +73,14 @@ export default function CreateHabitForm({ userId }: { userId: number }) {
 
   return (
     <form className="space-y-4" onSubmit={onSubmit}>
-      <div className="bg-black border border-gray-600 p-4 rounded-lg shadow-sm">
+      <div className="glass-card rounded-xl p-6 sm:p-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-sm font-medium mb-1 text-white">
               Name
             </label>
             <input
-              className="w-full border rounded p-2"
+              className="w-full bg-white/5 border border-white/10 rounded-lg p-2.5 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
               value={taskName}
               onChange={(e) => setTaskName(e.target.value)}
               required
@@ -93,7 +93,7 @@ export default function CreateHabitForm({ userId }: { userId: number }) {
             <input
               type="number"
               min={1}
-              className="w-full border rounded p-2"
+              className="w-full bg-white/5 border border-white/10 rounded-lg p-2.5 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
               value={frequencyOfTask}
               onChange={(e) => setFrequencyOfTask(e.target.value)}
               required
@@ -105,7 +105,7 @@ export default function CreateHabitForm({ userId }: { userId: number }) {
             </label>
             <input
               type="date"
-              className="w-full border rounded p-2"
+              className="w-full bg-white/5 border border-white/10 rounded-lg p-2.5 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
               value={startDate}
               onChange={(e) => setStartDate(e.target.value)}
               required
@@ -116,7 +116,7 @@ export default function CreateHabitForm({ userId }: { userId: number }) {
               Routine
             </label>
             <select
-              className="w-full border rounded p-2 bg-gray-700 text-gray-200"
+              className="w-full bg-white/5 border border-white/10 rounded-lg p-2.5 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all appearance-none"
               value={routine}
               onChange={(e) => setRoutine(e.target.value)}
             >
@@ -131,7 +131,7 @@ export default function CreateHabitForm({ userId }: { userId: number }) {
               Kind
             </label>
             <select
-              className="w-full border rounded p-2 bg-gray-700 text-gray-200"
+              className="w-full bg-white/5 border border-white/10 rounded-lg p-2.5 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all appearance-none"
               value={kind}
               onChange={(e) => setKind(e.target.value)}
             >
@@ -146,7 +146,7 @@ export default function CreateHabitForm({ userId }: { userId: number }) {
             </label>
             <input
               type="number"
-              className="w-full border rounded p-2"
+              className="w-full bg-white/5 border border-white/10 rounded-lg p-2.5 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
               value={displayOrder}
               onChange={(e) => setDisplayOrder(Number(e.target.value))}
             />
@@ -159,7 +159,7 @@ export default function CreateHabitForm({ userId }: { userId: number }) {
               type="number"
               step="0.01"
               min="0"
-              className="w-full border rounded p-2"
+              className="w-full bg-white/5 border border-white/10 rounded-lg p-2.5 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
               value={targetValue}
               onChange={(e) => setTargetValue(e.target.value)}
               placeholder="e.g., 300"
@@ -170,7 +170,7 @@ export default function CreateHabitForm({ userId }: { userId: number }) {
               Target Unit
             </label>
             <select
-              className="w-full border rounded p-2 bg-gray-700 text-gray-200"
+              className="w-full bg-white/5 border border-white/10 rounded-lg p-2.5 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all appearance-none"
               value={targetUnit}
               onChange={(e) => setTargetUnit(e.target.value)}
             >
@@ -187,7 +187,7 @@ export default function CreateHabitForm({ userId }: { userId: number }) {
               Category (optional)
             </label>
             <select
-              className="w-full border rounded p-2 bg-gray-700 text-gray-200"
+              className="w-full bg-white/5 border border-white/10 rounded-lg p-2.5 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all appearance-none"
               value={categoryId}
               onChange={(e) => setCategoryId(e.target.value)}
             >
@@ -204,7 +204,7 @@ export default function CreateHabitForm({ userId }: { userId: number }) {
               Description
             </label>
             <textarea
-              className="w-full border rounded p-2"
+              className="w-full bg-white/5 border border-white/10 rounded-lg p-2.5 text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all"
               value={taskDescription}
               onChange={(e) => setTaskDescription(e.target.value)}
             />

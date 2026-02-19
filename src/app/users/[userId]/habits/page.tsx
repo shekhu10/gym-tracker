@@ -22,44 +22,56 @@ export default async function HabitsPage({ params }: Props) {
 
   return (
     <main className="p-4 sm:p-6 max-w-3xl mx-auto space-y-6">
-      <div className="bg-gray-800 border border-gray-600 rounded-lg p-6 shadow-sm">
-        <h1 className="text-2xl sm:text-3xl font-semibold text-white mb-2">
-          {user.name}&apos;s Habits
-        </h1>
-        <p className="text-gray-300">Create, log, and view habit history</p>
+      <div className="glass-card rounded-2xl p-8 mb-8 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left animate-fade-in">
+        <div>
+          <h1 className="text-3xl sm:text-4xl font-bold text-white mb-2">
+            {user.name}&apos;s Habits
+          </h1>
+          <p className="text-gray-400 text-lg">
+            Create, log, and view habit history
+          </p>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Link
           href={`/users/${user.id}/habits/create`}
-          className="card bg-gray-800 border border-gray-600 p-6 hover:bg-gray-700 transition-colors shadow-sm"
+          className="group glass-card p-6 hover:bg-white/5 transition-all rounded-xl"
         >
-          <h2 className="card-title mb-2 text-white">Create Habit</h2>
-          <p className="text-gray-300">Add a new habit</p>
+          <h2 className="card-title mb-2 text-white group-hover:text-blue-400 transition-colors">
+            Create Habit
+          </h2>
+          <p className="text-gray-400">Add a new habit</p>
         </Link>
 
         <Link
           href={`/users/${user.id}/habits/logs`}
-          className="card bg-gray-800 border border-gray-600 p-6 hover:bg-gray-700 transition-colors shadow-sm"
+          className="group glass-card p-6 hover:bg-white/5 transition-all rounded-xl"
         >
-          <h2 className="card-title mb-2 text-white">Log Habit</h2>
-          <p className="text-gray-300">Record a habit entry</p>
+          <h2 className="card-title mb-2 text-white group-hover:text-green-400 transition-colors">
+            Log Habit
+          </h2>
+          <p className="text-gray-400">Record a habit entry</p>
         </Link>
 
         <Link
           href={`/users/${user.id}/habits/history`}
-          className="card bg-gray-800 border border-gray-600 p-6 hover:bg-gray-700 transition-colors shadow-sm"
+          className="group glass-card p-6 hover:bg-white/5 transition-all rounded-xl"
         >
-          <h2 className="card-title mb-2 text-white">History</h2>
-          <p className="text-gray-300">View habit logs</p>
+          <h2 className="card-title mb-2 text-white group-hover:text-purple-400 transition-colors">
+            History
+          </h2>
+          <p className="text-gray-400">View habit logs</p>
         </Link>
 
         <Link
           href={`/users/${user.id}/categories`}
-          className="card bg-purple-800 border border-purple-600 p-6 hover:bg-purple-700 transition-colors shadow-sm"
+          className="group glass-card p-6 hover:bg-white/5 transition-all rounded-xl border-purple-500/30"
         >
-          <h2 className="card-title mb-2 text-white">Categories</h2>
-          <p className="text-gray-300">Manage categories</p>
+          <h2 className="card-title mb-2 text-white group-hover:text-pink-400 transition-colors">
+            Categories
+          </h2>
+          <p className="text-gray-400">Manage categories</p>
         </Link>
       </div>
 

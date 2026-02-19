@@ -63,28 +63,31 @@ export async function POST(req: Request, { params }: Context) {
       const task = await tasksDb.findUnique(Number(body.taskId));
       if (task) {
         const freqDays = parseInt(String(task.frequencyOfTask || "0"), 10);
-        
+
         // Get the local date from occurredAt without timezone conversion
         // created.occurredAt could be Date object, ISO timestamp, or YYYY-MM-DD string
         let dateOnly: string;
         if (created.occurredAt instanceof Date) {
           // Date object - convert to YYYY-MM-DD
           dateOnly = created.occurredAt.toLocaleDateString("en-CA");
-        } else if (typeof created.occurredAt === 'string' && created.occurredAt.includes('T')) {
+        } else if (
+          typeof created.occurredAt === "string" &&
+          created.occurredAt.includes("T")
+        ) {
           // ISO timestamp string - extract date part
-          dateOnly = created.occurredAt.split('T')[0];
+          dateOnly = created.occurredAt.split("T")[0];
         } else {
           // Already a date string
           dateOnly = String(created.occurredAt);
         }
-        
+
         if (Number.isFinite(freqDays) && freqDays > 0) {
           // Calculate next date by adding frequency days
           const [y, m, d] = dateOnly.split("-").map(Number);
           const base = new Date(y, m - 1, d); // Create date in local timezone
           base.setDate(base.getDate() + freqDays);
           const nextDate = base.toLocaleDateString("en-CA"); // Format as YYYY-MM-DD
-          
+
           await tasksDb.updateDates(task.id, {
             nextExecutionDate: nextDate,
             lastExecutionDate: dateOnly,
@@ -105,7 +108,10 @@ export async function POST(req: Request, { params }: Context) {
       }
     }
   } catch (e) {
-    console.error("Failed to bump nextExecutionDate or update progress for task", e);
+    console.error(
+      "Failed to bump nextExecutionDate or update progress for task",
+      e,
+    );
   }
   return NextResponse.json(created, { status: 201 });
 }
